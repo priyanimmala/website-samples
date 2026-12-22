@@ -85,6 +85,34 @@ h1{font-size:clamp(33px,4.7vw,62px)}
 .dishes img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.dishes figure:hover img{transform:scale(1.09)}
 @supports(animation-timeline:view()){.dishes figure:nth-child(even){animation:lift linear both;animation-timeline:view()}@keyframes lift{from{transform:translateY(46px)}to{transform:translateY(-46px)}}
 #decor .arch{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 34%;transform-origin:50% 100%}@keyframes grow{from{transform:scale(.86)}to{transform:none}}}
+/* pointer: a small gold arch with an event object inside, the dot marks the exact spot */
+#cur,#dot{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .15s}
+#cur{width:66px;height:84px;transform-origin:0 0;will-change:transform}#cur>div{position:relative;width:100%;height:100%;transform-origin:0 0;transition:scale .25s cubic-bezier(.2,1.5,.4,1);filter:drop-shadow(0 5px 9px #0008)}
+.cur-on #cur>div{scale:1.22}#cur .fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#cur .fr path{fill:#032c32;stroke:#f0bd5a;stroke-width:2.6;transition:fill .2s}.cur-on #cur .fr path{fill:#0a5a62}
+#cur .ob{position:absolute;left:12px;top:27px;width:42px;height:42px;overflow:visible;filter:drop-shadow(0 0 1px #ffe7ae) drop-shadow(0 0 1px #ffe7ae);animation:c-pop .32s cubic-bezier(.2,1.6,.4,1)}
+#dot{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#f0bd5a;border:2px solid #032c32;box-shadow:0 0 0 1.5px #ffe7ae}
+.cur #cur,.cur #dot{opacity:1}html.cur,html.cur *{cursor:none!important}@keyframes c-pop{from{transform:scale(.2)}}
+#cur g{transform-box:fill-box}
+.a-spin{transform-origin:center;animation:c-spin 9s linear infinite}
+.a-stir{transform-origin:40% 70%;animation:c-sway 1.3s ease-in-out infinite alternate}
+.a-steam path{stroke-dasharray:8 22;animation:c-steam 1.5s linear infinite}.a-steam path+path{animation-delay:-.7s}
+.a-lift{transform-origin:100% 100%;animation:c-lift 1.7s ease-in-out infinite}
+.a-sway{transform-origin:50% 100%;animation:c-sway 1.5s ease-in-out infinite alternate}
+.a-rock{transform-origin:50% 0;animation:c-rock 1.25s ease-in-out infinite alternate}
+.a-flame{transform-box:fill-box;transform-origin:50% 100%;animation:c-flame .45s ease-in-out infinite alternate}
+.a-run{transform-origin:30% 100%;animation:c-run .42s ease-in-out infinite alternate}.a-lines{animation:c-lines .42s linear infinite}
+.a-ring{transform-origin:center;animation:c-ring 1.3s ease-in-out infinite}
+@keyframes c-spin{to{transform:rotate(360deg)}}
+@keyframes c-sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes c-rock{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+@keyframes c-steam{from{stroke-dashoffset:0}to{stroke-dashoffset:30}}
+@keyframes c-lift{0%,25%,100%{transform:none}55%,75%{transform:translateY(-7px) rotate(17deg)}}
+@keyframes c-flame{from{transform:scale(1,.9) skewX(-4deg)}to{transform:scale(.9,1.1) skewX(5deg)}}
+@keyframes c-run{from{transform:rotate(7deg)}to{transform:translateY(-6px) rotate(-11deg)}}
+@keyframes c-lines{from{transform:translateX(6px);opacity:1}to{transform:translateX(-7px);opacity:0}}
+@keyframes c-ring{0%,50%,100%{transform:none}8%,24%,40%{transform:rotate(-14deg)}16%,32%{transform:rotate(14deg)}}
+
+
 .spark{position:fixed;z-index:50;pointer-events:none;width:12px;height:12px;background:#ffd77c;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 @media(prefers-reduced-motion:reduce){#sky{display:none}#svc .rim path{stroke-dashoffset:0}#proof::after{display:none}#food h2{background:none;color:var(--brass)}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -105,7 +133,7 @@ h1{font-size:clamp(33px,4.7vw,62px)}
 #proof .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
 #proof strong{font:400 clamp(30px,4vw,46px)/1.05 "Rozha One",serif}#proof span{font-size:18px;font-weight:500}
 </style>
-<section id="proof"><div class="in"><strong>30+ premium events done</strong><span>Food, service, decor and planning from one team</span></div></section>
+<section id="proof" data-cur="flower"><div class="in"><strong>30+ premium events done</strong><span>Food, service, decor and planning from one team</span></div></section>
 
 <style>
 #services .top{display:grid;grid-template-columns:1.3fr 1fr;gap:20px 5vw;align-items:end;margin-bottom:40px}#services .top p{color:var(--soft)}
@@ -120,11 +148,11 @@ h1{font-size:clamp(33px,4.7vw,62px)}
 <section id="services" class="band"><div class="in">
 <div class="top"><h2>Tell us the occasion. We bring the rest.</h2><p>Pick your event below. WhatsApp opens with the message already written, so you only add your date.</p></div>
 <ul id="svc" tabindex="0" aria-label="Services">
-<li><a data-wa="wedding catering" href="https://wa.me/918498985678"><div class="arch"><img src="img/grand.jpg" alt="Buffet counter with fruit, candles and brass vases"></div><h3>Weddings</h3><p>Full wedding menus, live counters and trained serving staff.</p><b>Ask about weddings</b></a></li>
-<li><a data-wa="a cradle ceremony or house function" href="https://wa.me/918498985678"><div class="arch"><img src="img/cupcakes.jpg" alt="Cupcakes on white display blocks with flowers"></div><h3>Cradle ceremonies and house functions</h3><p>Birthdays, housewarmings and cradle ceremonies, at home or in a hall.</p><b>Ask about functions</b></a></li>
-<li><a data-wa="corporate catering" href="https://wa.me/918498985678"><div class="arch"><img src="img/bar.jpg" alt="Long lit service counter with table lamps"></div><h3>Corporate events</h3><p>Office lunches, product launches and team days.</p><b>Ask about corporate</b></a></li>
-<li><a data-wa="decor and event planning" href="https://wa.me/918498985678"><div class="arch"><img src="img/lamp.jpg" alt="Red lamp and bougainvillea on a copper counter"></div><h3>Decor and planning</h3><p>Entrance, stage, lights and flowers, planned along with the food.</p><b>Ask about decor</b></a></li>
-<li><a data-wa="marathon event management" href="https://wa.me/918498985678"><div class="arch"><img src="img/serve.jpg" alt="Chefs in white serving runners in a stadium"></div><h3>Marathon events</h3><p>Full event management for runs, with food for every runner.</p><b>Ask about marathons</b></a></li>
+<li data-cur="kalasham"><a data-wa="wedding catering" href="https://wa.me/918498985678"><div class="arch"><img src="img/grand.jpg" alt="Buffet counter with fruit, candles and brass vases"></div><h3>Weddings</h3><p>Full wedding menus, live counters and trained serving staff.</p><b>Ask about weddings</b></a></li>
+<li data-cur="cradle"><a data-wa="a cradle ceremony or house function" href="https://wa.me/918498985678"><div class="arch"><img src="img/cupcakes.jpg" alt="Cupcakes on white display blocks with flowers"></div><h3>Cradle ceremonies and house functions</h3><p>Birthdays, housewarmings and cradle ceremonies, at home or in a hall.</p><b>Ask about functions</b></a></li>
+<li data-cur="cloche"><a data-wa="corporate catering" href="https://wa.me/918498985678"><div class="arch"><img src="img/bar.jpg" alt="Long lit service counter with table lamps"></div><h3>Corporate events</h3><p>Office lunches, product launches and team days.</p><b>Ask about corporate</b></a></li>
+<li data-cur="diya"><a data-wa="decor and event planning" href="https://wa.me/918498985678"><div class="arch"><img src="img/lamp.jpg" alt="Red lamp and bougainvillea on a copper counter"></div><h3>Decor and planning</h3><p>Entrance, stage, lights and flowers, planned along with the food.</p><b>Ask about decor</b></a></li>
+<li data-cur="shoe"><a data-wa="marathon event management" href="https://wa.me/918498985678"><div class="arch"><img src="img/serve.jpg" alt="Chefs in white serving runners in a stadium"></div><h3>Marathon events</h3><p>Full event management for runs, with food for every runner.</p><b>Ask about marathons</b></a></li>
 </ul>
 <div class="arrows"><button data-go="-1" aria-label="Previous service">←</button><button data-go="1" aria-label="Next service">→</button></div>
 </div></section>
@@ -138,7 +166,7 @@ figure{margin:0}.dishes figure>div{aspect-ratio:.72;overflow:hidden;border-radiu
 figcaption{padding-top:12px;font-weight:500}
 @media(max-width:820px){#food .lead{grid-template-columns:1fr}.dishes{grid-template-columns:1fr 1fr;gap:14px}.dishes figure:nth-child(even){margin-top:28px}}
 </style>
-<section id="food" class="band"><div class="in">
+<section id="food" data-cur="ladle" class="band"><div class="in">
 <div class="lead"><h2>Hyderabadi biryani, then the sweets</h2><p>These two are what we are known for. Around them we build your menu, veg and non-veg, with live counters where guests watch their food being made.</p></div>
 <div class="dishes">
 <figure><div><img loading="lazy" src="img/dosa.jpg" alt="Chef making dosas on hot pans"></div><figcaption>Dosas, hot off the pan</figcaption></figure>
@@ -159,7 +187,7 @@ figcaption{padding-top:12px;font-weight:500}
 #decor .c img{object-position:50% 74%}#decor .d img{object-position:50% 62%}
 @media(max-width:820px){#decor .t{grid-column:1/-1;padding:0 0 12px}#decor .a{grid-column:1/8}#decor .b{grid-column:8/13}#decor .c,#decor .d{grid-column:1/-1;aspect-ratio:1.25}}
 </style>
-<section id="decor" class="band"><div class="in">
+<section id="decor" data-cur="flower" class="band"><div class="in">
 <div class="t"><h2>The room should look as good as the plate</h2><p>Draped ceilings, brass vases, warm lamps and fresh flowers. We plan the decor and the counters together, so the whole hall feels like one celebration.</p><a class="btn" data-wa="decor and event planning" href="https://wa.me/918498985678"><svg aria-hidden="true"><use href="#wa"/></svg>Ask about decor</a></div>
 <div class="a arch"><img loading="lazy" src="img/aisle.jpg" alt="Chandelier over a flower-lined entrance"></div>
 <div class="b arch"><img loading="lazy" src="img/dessert.jpg" alt="Dessert display with pink bougainvillea"></div>
@@ -176,7 +204,7 @@ figcaption{padding-top:12px;font-weight:500}
 .duo small{grid-column:1/-1;font-size:15px}
 @media(max-width:820px){#marathons .in{grid-template-columns:1fr;gap:36px}}
 </style>
-<section id="marathons" class="band"><div class="in">
+<section id="marathons" data-cur="shoe" class="band"><div class="in">
 <div><h2>We have fed a stadium of runners</h2><p>Runners finish together and they finish hungry. We manage the event and keep the food lines moving.</p>
 <ul><li>Event planning and ground coordination</li><li>Numbered food counters, so queues stay short</li><li>Chefs and serving staff in uniform</li><li>Hot breakfast on the plate</li></ul>
 <a class="btn" data-wa="marathon event management" href="https://wa.me/918498985678"><svg aria-hidden="true"><use href="#wa"/></svg>Plan a marathon with us</a></div>
@@ -196,7 +224,7 @@ form :focus-visible{outline-color:#064850}
 form .btn{width:100%}
 @media(max-width:820px){#ask .in{grid-template-columns:1fr}}@media(max-width:460px){form{grid-template-columns:1fr}}
 </style>
-<section id="ask" class="band"><div class="in">
+<section id="ask" data-cur="phone" class="band"><div class="in">
 <div><h2>Tell us about your event</h2><p>Fill these four things and we write the WhatsApp message for you. It asks for menu ideas and a price in one go.</p>
 <a class="num" href="tel:+918498985678">84989 85678</a><p>Call or WhatsApp, Hyderabad</p></div>
 <form id="f">
@@ -258,6 +286,21 @@ if(!calm){
  // a few gold sparks trail the mouse
  let lx=0,ly=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||Math.hypot(e.clientX-lx,e.clientY-ly)<46)return;lx=e.clientX;ly=e.clientY;const s=document.createElement('i');s.className='spark';s.style.left=lx+6+'px';s.style.top=ly+10+'px';document.body.append(s);const k=.5+Math.random()*.8;s.animate([{transform:`scale(${k})`,opacity:1},{transform:`translate(${Math.random()*30-15}px,${26+Math.random()*26}px) rotate(120deg) scale(0)`,opacity:.7}],{duration:850,easing:'ease-out'}).finished.finally(()=>s.remove())});
 }
+}
+</script>
+<div id="cur" aria-hidden="true"><div><svg class="fr" viewBox="0 0 66 84"><path d="M1 83V23.4Q1 17 6.6 16.2Q7 10.4 15 9.9Q17.3 5.4 25.2 5.5Q30.6 4.8 33 1Q35.4 4.8 40.8 5.5Q48.7 5.4 51 9.9Q59 10.4 59.4 16.2Q65 17 65 23.4V83Z"/></svg><svg class="ob" viewBox="0 0 64 64"></svg></div></div><div id="dot" aria-hidden="true"></div>
+<script>
+{
+const icons={"flower": "<g class=\"a-spin\"><circle cx=\"51\" cy=\"32\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"48.45448267190434\" cy=\"41.5\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"41.5\" cy=\"48.45448267190433\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"32\" cy=\"51\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"22.500000000000004\" cy=\"48.45448267190434\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"15.545517328095663\" cy=\"41.5\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"13\" cy=\"32\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"15.545517328095666\" cy=\"22.5\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"22.499999999999993\" cy=\"15.54551732809567\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"31.999999999999996\" cy=\"13\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"41.5\" cy=\"15.545517328095666\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"48.45448267190433\" cy=\"22.499999999999993\" r=\"6.6\" fill=\"#f28c1b\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"43.5\" cy=\"32\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"40.809511095868245\" cy=\"39.3920575113952\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"33.9969540431697\" cy=\"43.32528915964039\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"26.250000000000004\" cy=\"41.95929214352105\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"21.193534860962053\" cy=\"35.93323164824519\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"21.193534860962053\" cy=\"28.06676835175481\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"26.249999999999993\" cy=\"22.04070785647896\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"33.996954043169694\" cy=\"20.67471084035961\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"40.809511095868245\" cy=\"24.607942488604795\" r=\"6\" fill=\"#f9a825\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"37\" cy=\"32\" r=\"4.6\" fill=\"#ffc83d\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"33.545084971874736\" cy=\"36.75528258147577\" r=\"4.6\" fill=\"#ffc83d\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"27.954915028125264\" cy=\"34.93892626146236\" r=\"4.6\" fill=\"#ffc83d\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"27.954915028125264\" cy=\"29.061073738537637\" r=\"4.6\" fill=\"#ffc83d\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle><circle cx=\"33.545084971874736\" cy=\"27.244717418524232\" r=\"4.6\" fill=\"#ffc83d\" stroke=\"#b9570f\" stroke-width=\"1.2\"></circle></g>", "ladle": "<g class=\"a-stir\" stroke=\"#2c1916\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M27 37 51 8q3-3 6 0\" fill=\"none\" stroke-width=\"7.500\"></path><path d=\"M27 37 51 8q3-3 6 0\" fill=\"none\" stroke=\"#e9a62b\" stroke-width=\"3.500\"></path><path d=\"M6 36h30a15 15 0 0 1-30 0Z\" fill=\"#e9a62b\"></path><ellipse cx=\"21\" cy=\"36\" rx=\"15\" ry=\"4.500\" fill=\"#b5341c\"></ellipse></g><g class=\"a-steam\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M14 27q-4-5 0-9t0-9\"></path><path d=\"M25 26q-4-5 0-9t0-8\"></path></g>", "cloche": "<g stroke=\"#2c1916\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M20 47q0-8 6-10h12q6 2 6 10Z\" fill=\"#c4502a\"></path><g class=\"a-lift\"><path d=\"M9 46a23 23 0 0 1 46 0Z\" fill=\"#e9a62b\"></path><path d=\"M17 40a16 16 0 0 1 9-11\" fill=\"none\" stroke=\"#fff3cf\" stroke-width=\"3\"></path><circle cx=\"32\" cy=\"19\" r=\"4\" fill=\"#e9a62b\"></circle></g><path d=\"M5 47h54l-4 6H9Z\" fill=\"#fff\"></path></g>", "kalasham": "<g class=\"a-sway\" stroke=\"#2c1916\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M32 6q9 8 7 19H25Q23 14 32 6Z\" fill=\"#8a4b22\"></path><path d=\"M30 29Q14 28 10 15q14 1 20 14ZM34 29q16-1 20-14-14 1-20 14Z\" fill=\"#2f8f4e\"></path><path d=\"M31 29q-9-5-9-15 9 4 10 15 1-11 10-15 0 10-9 15Z\" fill=\"#46a862\"></path><path d=\"M22 28h20v5q12 5 12 14 0 11-14 12H24q-14-1-14-12 0-9 12-14Z\" fill=\"#e9a62b\"></path><path d=\"M12 44q20 7 40 0\" fill=\"none\" stroke=\"#c5115a\" stroke-width=\"4\"></path></g>", "cradle": "<g stroke=\"#2c1916\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M8 7h48\" stroke-width=\"5\"></path></g><g class=\"a-rock\" stroke=\"#2c1916\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M16 8 13 35M48 8l3 27\" fill=\"none\"></path><path d=\"M18 34q3-10 14-10t14 10Z\" fill=\"#fff\"></path><circle cx=\"25\" cy=\"30\" r=\"5\" fill=\"#e8b48c\"></circle><path d=\"M8 34h48q-2 20-24 20T8 34Z\" fill=\"#c5115a\"></path><path d=\"M12 42q20 8 40 0\" fill=\"none\" stroke=\"#e9a62b\" stroke-width=\"3\"></path></g>", "diya": "<g stroke=\"#2c1916\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"a-flame\" d=\"M32 7q11 13 7 21-3 6-7 6t-7-6q-4-8 7-21Z\" fill=\"#ffb21c\" stroke=\"#d9480f\"></path><path d=\"M5 34q27 8 54 0-3 21-27 21T5 34Z\" fill=\"#b5532a\"></path><path d=\"M14 43q18 7 36 0\" fill=\"none\" stroke=\"#e9a62b\" stroke-width=\"3\"></path></g>", "shoe": "<g class=\"a-lines\" stroke=\"#fff\" stroke-width=\"3.500\" stroke-linecap=\"round\"><path d=\"M2 27h9M0 36h8M3 45h6\"></path></g><g class=\"a-run\" stroke=\"#2c1916\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M15 20q8 6 14-2 6 13 18 16 13 2 13 11v3H15q-4-15 0-28Z\" fill=\"#c5115a\"></path><path d=\"M13 47h47q0 7-6 7H19q-6 0-6-7Z\" fill=\"#fff\"></path><path d=\"m31 27 6-4M36 31l6-4\" stroke=\"#fff\" fill=\"none\"></path></g>", "phone": "<g class=\"a-ring\" stroke=\"#2c1916\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17 9 27 11l3 12-7 6q4 8 12 12l6-7 12 3 2 10q-3 9-12 8Q14 50 9 21q-1-9 8-12Z\" fill=\"#24a35a\"></path></g>"};
+const root=document.documentElement,cur=document.getElementById('cur'),dot=document.getElementById('dot'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ob=cur.querySelector('.ob'),kind='',tx=0,ty=0,x=0,y=0,tilt=0,raf=0,shown=false;
+const set=k=>{if(k===kind)return;kind=k;const n=ob.cloneNode(false);n.innerHTML=icons[k];ob.replaceWith(n);ob=n};
+const draw=()=>{const k=still?1:.26,px=x;x+=(tx-x)*k;y+=(ty-y)*k;tilt+=(Math.max(-20,Math.min(20,(x-px)*1.1))-tilt)*.18;cur.style.transform=`translate(${x+9}px,${y+9}px) rotate(${still?0:tilt}deg)`;raf=Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tilt)>.15?requestAnimationFrame(draw):0};
+const look=t=>{const e=t instanceof Element?t:null;set(e?.closest('.btn')?'phone':e?.closest('[data-cur]')?.dataset.cur||'diya');root.classList.toggle('cur-on',!!e?.closest('a,button'));root.classList.toggle('cur',!e?.closest('form'))};
+const hide=()=>{shown=false;root.classList.remove('cur','cur-on')};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return hide();tx=e.clientX;ty=e.clientY;if(!shown){shown=true;x=tx;y=ty;root.classList.add('cur')}dot.style.transform=`translate(${tx}px,${ty}px)`;look(e.target);if(!raf)raf=requestAnimationFrame(draw)});
+addEventListener('scroll',()=>{if(shown)look(document.elementFromPoint(tx,ty))},{passive:true});
+root.addEventListener('mouseleave',hide);addEventListener('blur',hide);
 }
 </script>
 </body></html>
